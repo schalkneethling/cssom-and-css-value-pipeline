@@ -1,0 +1,151 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.6;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  color: #1a1a2e;
+  background-color: #f8f9fc;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-block-end: 0.5rem;
+}
+
+code {
+  font-family: "Fira Code", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+p.intro {
+  color: #4b5563;
+  margin-block-end: 2rem;
+}
+
+/* ========================================================
+ Test stylesheet — duplicate declarations for font-size.
+ The cascade should keep exactly one per property.
+ ======================================================== */
+
+@function --double(--value <length>) returns <length> {
+  result: calc(var(--value) * 2);
+}
+
+.test-element {
+  font-size: clamp(1rem, 2vw, 2rem);
+  font-size: --double(1rem);
+  color: red;
+  color: oklch(0.5 0.2 240);
+}
+
+/* ======================================================== */
+
+.results {
+  border: 2px solid #e0e4ef;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-block-end: 2rem;
+}
+
+.results table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.results th,
+.results td {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid #e5e7eb;
+}
+
+.results thead th {
+  background: #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.results tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.results code {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 0.15em 0.4em;
+  border-radius: 0.2em;
+}
+
+.results .retained {
+  font-weight: 600;
+}
+
+.results .retained.yes {
+  color: #059669;
+}
+
+.results .retained.no {
+  color: #dc2626;
+}
+
+.interpretation {
+  background: #fff;
+  border: 2px solid #e0e4ef;
+  border-radius: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  margin-block-end: 2rem;
+}
+
+.interpretation h2 {
+  font-size: 1.1rem;
+  margin-block-end: 0.75rem;
+}
+
+.interpretation p {
+  margin-block-end: 0.75rem;
+  color: #374151;
+}
+
+.interpretation p:last-child {
+  margin-block-end: 0;
+}
+
+.test-element {
+  display: none;
+}
+
+details {
+  margin-block-start: 2rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+details pre {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-block-start: 0.75rem;
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSSOM Cascade Test — @function fallback behaviour</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="CSSOM" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link href="./src/style.css" rel="stylesheet" type="text/css" media="screen" />
+  </head>
+  <body>
+    <h1>CSSOM Cascade Test</h1>
+    <p class="intro">
+      This page injects a stylesheet with duplicate declarations for the same properties, then reads
+      back what the CSSOM actually retained. Open this in different browsers to compare results.
+    </p>
+
+    <div class="test-element">Test</div>
+
+    <div class="results">
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Declaration 1</th>
+            <th>Declaration 2</th>
+            <th>CSSOM retained</th>
+            <th>Winner</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+
+    <div class="interpretation" id="interpretation">
+      <h2>What this tells us</h2>
+      <p class="supported" hidden>
+        This browser <strong>supports <code>@function</code></strong
+        >. The CSSOM retained <code>--double(1rem)</code> for <code>font-size</code> and discarded
+        <code>clamp(1rem, 2vw, 2rem)</code>. Only the function call will be evaluated during
+        rendering — the <code>clamp()</code> expression and its viewport-relative
+        <code>2vw</code> unit no longer exist in the object model and will never be resolved.
+      </p>
+      <p class="not-supported" hidden>
+        This browser <strong>does not support <code>@function</code></strong
+        >. The <code>--double(1rem)</code> declaration was invalid at parse time and was stripped
+        from the CSSOM entirely. Only <code>clamp(1rem, 2vw, 2rem)</code> was retained for
+        <code>font-size</code>. The function call was never stored, and its value will never be
+        computed.
+      </p>
+      <p>
+        The control test (<code>color</code>) confirms that when both declarations are valid, the
+        second one wins by source order — standard cascade behaviour. The first declaration
+        (<code>red</code>) was discarded.
+      </p>
+      <p>
+        In both scenarios, exactly <strong>one declaration per property</strong> survives in the
+        CSSOM. The losing declaration's values — including any viewport-relative units — are never
+        resolved by the rendering engine.
+      </p>
+    </div>
+
+    <details>
+      <summary>View the test stylesheet</summary>
+      <pre><code>@function --double(--value &lt;length&gt;) returns &lt;length&gt; {
+  result: calc(var(--value) * 2);
+}
+
+.test-element {
+  /* Test 1: @function fallback */
+  font-size: clamp(1rem, 2vw, 2rem);
+  font-size: --double(1rem);
+
+  /* Test 2: control — both values supported */
+  color: red;
+  color: oklch(0.5 0.2 240);
+}</code></pre>
+    </details>
+
+    <details>
+      <summary>View the detection script</summary>
+      <pre><code id="script-source"></code></pre>
+    </details>
+
+    <script src="./src/main.js" type="module"></script>
+  </body>
+</html>
